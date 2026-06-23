@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: .
+    env_file: backend/.env.example
+    ports: ["8000:8000"]
+    volumes: ["./vector_store:/vector_store"]
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports: ["5173:80"]
+    depends_on: [backend]

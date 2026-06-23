@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rag-oracle-chatbot}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: rag-oracle-chatbot}}
+  template:
+    metadata: {labels: {app: rag-oracle-chatbot}}
+    spec:
+      containers:
+        - name: backend
+          image: rag-oracle-chatbot-backend:latest
+          ports: [{containerPort: 8000}]
+          envFrom: [{secretRef: {name: oracle-chatbot-secrets}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: rag-oracle-chatbot}
+spec:
+  selector: {app: rag-oracle-chatbot}
+  ports: [{port: 80, targetPort: 8000}]

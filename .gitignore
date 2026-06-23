@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+node_modules/
+dist/
+vector_store/chroma/
+.DS_Store
